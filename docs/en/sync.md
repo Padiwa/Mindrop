@@ -90,5 +90,6 @@ To stop everything, disconnect each computer, then delete the `Mindrop` folder o
 - **With a passphrase**, the server only sees encrypted files. It still sees their number, size and modification dates: how many computers, how many images, when you use it.
 - **Without a passphrase**, your memories, texts and images included, are copied **unencrypted** to the folder on your server. Anyone with access to that folder can read them, including the server's administrator.
 - Mindrop only reaches the server you entered, and only with the permission you gave.
+- The password goes with each request to the server, as with any WebDAV client. Only HTTPS protects it on the way: that is why Mindrop refuses `http://` addresses, except to your own computer (`localhost`).
 - The address, user, password and encryption key are kept in the extension's storage, on this computer. The browser does not sync them. Someone with access to your session on this computer has access to your memories anyway.
 - Sync does not depend on agent access or on automatic backups: the three are set separately.

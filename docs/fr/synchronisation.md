@@ -90,5 +90,6 @@ Pour tout arrêter, déconnecte chaque ordinateur, puis supprime le dossier `Min
 - **Avec une phrase de passe**, le serveur ne voit que des fichiers chiffrés. Il voit encore leur nombre, leur taille et leurs dates de modification : combien d'ordinateurs, combien d'images, quand tu t'en sers.
 - **Sans phrase de passe**, tes souvenirs, textes et images compris, sont copiés **en clair** dans le dossier de ton serveur. Toute personne qui a accès à ce dossier peut les lire, y compris l'administrateur du serveur.
 - Mindrop ne joint que le serveur que tu as indiqué, et seulement avec l'autorisation que tu as donnée.
+- Le mot de passe accompagne chaque requête au serveur, comme pour tout client WebDAV. Seul HTTPS le protège en chemin : c'est pourquoi Mindrop refuse les adresses en `http://`, sauf vers ton propre ordinateur (`localhost`).
 - L'adresse, l'utilisateur, le mot de passe et la clé de chiffrement sont gardés dans le stockage de l'extension, sur cet ordinateur. Ils ne sont pas synchronisés par le navigateur. Quelqu'un qui a accès à ta session sur cet ordinateur a de toute façon accès à tes souvenirs.
 - La synchronisation ne dépend ni de l'accès des agents ni de la sauvegarde automatique : les trois se règlent séparément.

@@ -110,6 +110,7 @@ npm test               # tout : types, tests Node, tests navigateur
 npm run typecheck      # les types seulement
 npm run test:node      # recherche, liens, synchronisation, pont local, serveur MCP, le zip
 npm run test:browser   # stockage IndexedDB, rendu Markdown, sauvegarde, suggestions
+npm run check:webdav -- <adresse> <utilisateur>   # vérifie un vrai serveur WebDAV (mot de passe dans MINDROP_DAV_PASSWORD)
 npm run pack           # fabrique dist/mindrop.zip, l'extension à distribuer
 npm run site           # régénère le site de documentation (dossier docs/)
 ```

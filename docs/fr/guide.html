@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guide de Mindrop</title>
-<meta name="description" content="Mindrop, ce sont des favoris en mieux : garde liens, pages et notes en un clic, vois-les en mosaïque et retrouve-les par la recherche ou les tags. Libre et 100 % local.">
+<meta name="description" content="Mindrop, ce sont des favoris en mieux : garde liens, pages et notes en un clic, vois-les en mosaïque et retrouve-les par la recherche ou les tags. Libre, local, sans compte ; synchronisation chiffrée entre ordinateurs en option.">
 <link rel="icon" href="../assets/icon48.png">
 <link rel="alternate" hreflang="en" href="../en/guide.html">
 <link rel="stylesheet" href="../assets/site.css">
@@ -73,6 +73,7 @@ npm test               # tout : types, tests Node, tests navigateur
 npm run typecheck      # les types seulement
 npm run test:node      # recherche, liens, synchronisation, pont local, serveur MCP, le zip
 npm run test:browser   # stockage IndexedDB, rendu Markdown, sauvegarde, suggestions
+npm run check:webdav -- &lt;adresse&gt; &lt;utilisateur&gt;   # vérifie un vrai serveur WebDAV (mot de passe dans MINDROP_DAV_PASSWORD)
 npm run pack           # fabrique dist/mindrop.zip, l'extension à distribuer
 npm run site           # régénère le site de documentation (dossier docs/)</code></pre>
 <p><strong>Publier une version :</strong> augmente <code>version</code> dans <code>manifest.json</code> et <code>package.json</code>, commite, puis pousse le tag correspondant : <code>git tag v1.8.0 &amp;&amp; git push origin v1.8.0</code>. Une GitHub Action lance les tests, fabrique le zip et publie la release ; le bouton de téléchargement du site pointe toujours vers la dernière.</p>
