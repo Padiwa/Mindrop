@@ -126,26 +126,27 @@ const other = lang => (lang === 'fr' ? 'en' : 'fr');
 const T = {
   en: {
     lang: 'en', switch: 'Français', switchLabel: 'Lire en français',
-    title: 'Mindrop, a second brain in your browser',
-    desc: 'Mindrop keeps your pages, links, Markdown notes, quotes, images and videos in your browser, connects them with tags and [[links]], and lets an AI agent search them. Free and 100% local.',
+    title: 'Mindrop, better bookmarks for your browser',
+    desc: 'Mindrop is a better kind of bookmark: save links, pages and notes in one click, then see them as a mosaic and find them again by search or tag. Free and 100% local.',
     nav: 'Main', github: 'Source code on GitHub',
-    h1: 'Your second brain, in your browser.',
-    lead: 'Keep pages, notes and quotes. Link them. Everything stays yours.',
+    h1: 'Your bookmarks, only better.',
+    lead: 'Save links and notes, then find them again at a glance.',
     install: 'Install Mindrop', readGuide: 'Read the guide',
     heroAlt: 'The Mindrop page: a mosaic of notes, quotes, links and photos, with the tag index on the left',
     keepH: 'One click and it is kept.',
     keepAlt: 'The Mindrop popup saving a page, with the selected sentence kept as a quote',
     keep: [
-      ['<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>', 'The page, a note, your #tags, and the selection as a quote.'],
+      ['<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>', 'The page as a bookmark, with a note, your #tags, and the selection as a quote.'],
       ['<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>', 'The page, saved at once, no window.'],
       ['Right-click', 'A sentence, a link or an image, from any page.'],
       ['The page text', 'Kept with it, so search finds the article itself.'],
     ],
-    linkH: 'Notes that cite each other.',
-    linkLine: 'Write <code>[[Title]]</code>: the note links to the other one, and the other one knows who cites it.',
+    linkH: 'Notes, next to your links.',
+    linkLine: 'Say why you kept a page, or write a note of its own, in Markdown. <code>[[Title]]</code> links it to another one.',
     linkAlt: 'A Markdown note with two links, and its “links to” and “cited by” lists',
     linkCap: 'The sheet of a note: what it links to, and who cites it.',
-    mapH: 'Every tag, every link, on one map.',
+    mapH: 'See everything, find it fast.',
+    mapLine: 'A mosaic with the picture of each page, filters by type and tag, a search that reads the page text. Or this map, tag by tag.',
     mapAlt: 'The mind map: tags as coloured bubbles around Mindrop, memories around their tags, orange curves for links between notes',
     mapCap: 'Zoom in and memories come out around their tags. Orange curves are the links between notes.',
     agentH: 'An AI agent can search it.',
@@ -174,26 +175,27 @@ const T = {
   },
   fr: {
     lang: 'fr', switch: 'English', switchLabel: 'Read in English',
-    title: 'Mindrop, un second cerveau dans le navigateur',
-    desc: 'Mindrop garde tes pages, liens, notes Markdown, citations, images et vidéos dans ton navigateur, les relie par des tags et des [[liens]], et laisse un agent IA y chercher. Libre et 100 % local.',
+    title: 'Mindrop, des favoris améliorés pour ton navigateur',
+    desc: 'Mindrop, ce sont des favoris en mieux : garde liens, pages et notes en un clic, vois-les en mosaïque et retrouve-les par la recherche ou les tags. Libre et 100 % local.',
     nav: 'Principale', github: 'Le code source sur GitHub',
-    h1: 'Ton second cerveau, dans ton navigateur.',
-    lead: 'Garde pages, notes et citations. Relie-les. Tout reste chez toi.',
+    h1: 'Tes favoris, en mieux.',
+    lead: 'Garde des liens et des notes, retrouve-les d’un coup d’œil.',
     install: 'Installer Mindrop', readGuide: 'Lire le guide',
     heroAlt: 'La page Mindrop : une mosaïque de notes, citations, liens et photos, avec l’index des tags à gauche',
     keepH: 'Un clic, c’est gardé.',
     keepAlt: 'La fenêtre de Mindrop qui enregistre une page, avec la phrase sélectionnée gardée comme citation',
     keep: [
-      ['<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>', 'La page, une note, tes #tags, et la sélection en citation.'],
+      ['<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>', 'La page en favori, avec une note, tes #tags, et la sélection en citation.'],
       ['<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>', 'La page, gardée tout de suite, sans fenêtre.'],
       ['Clic droit', 'Une phrase, un lien ou une image, sur n’importe quelle page.'],
       ['Le texte de la page', 'Gardé avec elle : la recherche retrouve l’article lui-même.'],
     ],
-    linkH: 'Des notes qui se citent.',
-    linkLine: 'Écris <code>[[Titre]]</code> : la note renvoie vers l’autre, et l’autre sait qui la cite.',
+    linkH: 'Des notes, à côté de tes liens.',
+    linkLine: 'Dis pourquoi tu gardes une page, ou écris une note à part, en Markdown. <code>[[Titre]]</code> la relie à une autre.',
     linkAlt: 'Une note Markdown avec deux liens, et ses listes « Renvoie vers » et « Cité par »',
     linkCap: 'La fiche d’une note : ce qu’elle cite, et qui la cite.',
-    mapH: 'Tous les tags, tous les liens, sur une carte.',
+    mapH: 'Tout voir, vite retrouver.',
+    mapLine: 'Une mosaïque avec l’image de chaque page, des filtres par type et par tag, une recherche qui lit le texte des pages. Ou cette carte, tag par tag.',
     mapAlt: 'La carte mentale : les tags en bulles colorées autour de Mindrop, les souvenirs autour de leurs tags, des courbes orange pour les liens entre notes',
     mapCap: 'En zoomant, les souvenirs sortent autour de leurs tags. Les courbes orange sont les liens entre notes.',
     agentH: 'Un agent IA peut y chercher.',
@@ -315,6 +317,16 @@ ${nav(page, t, counterpart)}
     </div>
   </section>
 
+  <section class="map band" aria-labelledby="map-h">
+    <div class="container map-grid">
+      <div>
+        <h2 id="map-h">${t.mapH}</h2>
+        <p class="lead">${t.mapLine}</p>
+      </div>
+      <figure class="map-shot shot" data-kind="product">${shot(page, 'map', t.mapAlt, 2117, 2010, ' loading="lazy"')}<figcaption>${t.mapCap}</figcaption></figure>
+    </div>
+  </section>
+
   <section class="links" aria-labelledby="links-h">
     <div class="container links-grid">
       <figure class="links-shot shot" data-kind="product">${shot(page, 'sheet', t.linkAlt, 2240, 1440, ' loading="lazy"')}<figcaption>${t.linkCap}</figcaption></figure>
@@ -322,16 +334,6 @@ ${nav(page, t, counterpart)}
         <h2 id="links-h">${t.linkH}</h2>
         <p class="lead">${t.linkLine}</p>
       </div>
-    </div>
-  </section>
-
-  <section class="map band" aria-labelledby="map-h">
-    <div class="container map-grid">
-      <div>
-        <h2 id="map-h">${t.mapH}</h2>
-        <p class="lead">${t.mapCap}</p>
-      </div>
-      <figure class="map-shot shot" data-kind="product">${shot(page, 'map', t.mapAlt, 2117, 2010, ' loading="lazy"')}</figure>
     </div>
   </section>
 

@@ -1,6 +1,6 @@
 # Mindrop guide
 
-Mindrop is a second brain that lives in your browser. It keeps the pages, links, notes, quotes, images and videos that matter to you, lets you connect them with #tags and `[[title]]` links, and lets you browse them as a mosaic or a mind map.
+Mindrop is a better kind of bookmark. It keeps the links and pages that matter to you, along with your notes, quotes, images and videos, and shows them as a mosaic or a mind map so you can find them again easily. You sort them with #tags and connect them with `[[title]]` links.
 
 Everything is stored **locally** in your browser: no account, no server, nothing is sent over the Internet.
 

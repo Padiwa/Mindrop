@@ -1,6 +1,6 @@
 # Guide de Mindrop
 
-Mindrop est un second cerveau qui vit dans ton navigateur. Il garde les pages, les liens, les notes, les citations, les images et les vidéos qui comptent pour toi, et te laisse les relier par des #tags et des liens `[[titre]]`, puis les parcourir en mosaïque ou en carte mentale.
+Mindrop, ce sont des favoris améliorés. Il garde les liens et les pages qui comptent pour toi, avec tes notes, citations, images et vidéos, et les montre en mosaïque ou en carte mentale pour que tu les retrouves facilement. Tu les ranges par #tags et les relies par des liens `[[titre]]`.
 
 Tout est stocké **localement** dans ton navigateur : pas de compte, pas de serveur, rien n'est envoyé sur Internet.
 
