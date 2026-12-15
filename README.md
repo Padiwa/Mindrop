@@ -2,7 +2,7 @@
 
 **English** · [Français](#français)
 
-Mindrop is a second brain that lives in your browser. Keep the pages, links, Markdown notes, quotes, images and videos that matter, connect them with #tags and `[[title]]` links, and browse them as a mosaic or a mind map.
+Mindrop is a better kind of bookmark. Save links and pages in one click, along with your Markdown notes, quotes, images and videos, then find them again at a glance, as a mosaic or a mind map. Sort them with #tags and connect them with `[[title]]` links.
 
 - **100 % local:** no account, no server, nothing sent over the Internet.
 - **Search that forgives:** accents, plurals, variants and typos; it also reads the text of the pages you saved.
@@ -20,7 +20,7 @@ Mindrop is a second brain that lives in your browser. Keep the pages, links, Mar
 
 [English](#mindrop) · **Français**
 
-Mindrop est un second cerveau qui vit dans ton navigateur. Garde les pages, liens, notes Markdown, citations, images et vidéos qui comptent, relie-les par des #tags et des liens `[[titre]]`, et parcours-les en mosaïque ou en carte mentale.
+Mindrop, ce sont des favoris améliorés. Garde liens et pages en un clic, avec tes notes Markdown, citations, images et vidéos, puis retrouve-les d'un coup d'œil, en mosaïque ou en carte mentale. Range-les par #tags et relie-les par des liens `[[titre]]`.
 
 - **100 % local :** pas de compte, pas de serveur, rien n'est envoyé sur Internet.
 - **Une recherche qui pardonne :** accents, pluriels, variantes et fautes de frappe ; elle lit aussi le texte des pages gardées.
