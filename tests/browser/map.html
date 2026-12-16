@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>map.js</title>
+<script src="chrome-shim.js"></script>
+<script type="module">
+import { tagRadius } from '../../map.js';
+
+test('la surface d’un tag est proportionnelle à son nombre de souvenirs', async () => {
+  const area = n => tagRadius(n) ** 2;
+  for (const n of [2, 5, 40]) assert(Math.abs(area(n) / area(1) - n) < 1e-9, `${n} souvenirs : ${area(n) / area(1)}`);
+});
+
+run();
+</script>

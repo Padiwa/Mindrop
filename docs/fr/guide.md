@@ -63,7 +63,7 @@ Les notes s'écrivent en Markdown : `# titre`, `**gras**`, `*italique*`, `~~barr
 
 Le bouton **Carte mentale** montre tes souvenirs autour de leurs tags.
 
-- Chaque #tag est une bulle reliée à « Mindrop » ; les pointillés relient les tags qui partagent des souvenirs.
+- Chaque #tag est une bulle reliée à « Mindrop », d’autant plus grande qu’il contient de souvenirs ; les pointillés relient les tags qui partagent des souvenirs.
 - En zoomant (molette, pavé tactile, boutons + et −), les souvenirs apparaissent autour de leur premier tag, avec un fil vers chacun de leurs autres tags.
 - Les liens `[[titre]]` entre souvenirs sont tracés en orange.
 - Un clic sur un tag zoome dessus ; glisser un tag le déplace (sa position est retenue). **Réorganiser** propose une nouvelle disposition, **Tout voir** (ou la touche 0) recadre l'ensemble.

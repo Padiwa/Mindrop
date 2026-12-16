@@ -16,6 +16,8 @@ const ramp = (v, a, b) => clamp((v - a) / (b - a), 0, 1);
 
 function hash(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
 function tagColor(id) { return id === NOTAG ? 'oklch(60% 0.012 60)' : `oklch(62% 0.13 ${hash(id) % 360})`; }
+/** Rayon d'un tag : la surface du cercle est proportionnelle au nombre de souvenirs. */
+export const tagRadius = count => 22 * Math.sqrt(count);
 function sizeOf(it) {
   const img = !!(it.image || it.thumb) && it.type !== 'note' && it.type !== 'quote';
   const per = it.type === 'quote' ? 17 : 20;
@@ -75,7 +77,7 @@ export function createMap(root, { onOpen, onZoom }) {
     const prev = new Map(tags.map(t => [t.id, t]));
     tags = [...groups].sort((a, b) => b[1].length - a[1].length).map(([id, list]) => {
       const excl = list.filter(n => n.tagIds[0] === id).sort((a, b) => b.it.createdAt - a.it.createdAt);
-      const r = 34 + Math.sqrt(list.length) * 7;
+      const r = tagRadius(list.length);
       const slots = [];
       let R = r + RING.gap, cap = Math.max(5, Math.floor(2 * Math.PI * R / RING.arc)), slot = 0, ring = 0;
       for (let i = 0; i < excl.length; i++) {
@@ -239,20 +241,42 @@ export function createMap(root, { onOpen, onZoom }) {
     const fs = Math.min(14 / k, 15 + t.cloud * 0.22);
     ctx.font = `600 ${fs}px ${fonts.ui}`;
     const tw = ctx.measureText(t.label).width;
-    const r = Math.max(t.r, tw / 2 + fs * 0.7);
-    t.br = r;
-    ctx.globalAlpha = a * (t.match ? 1 : 0.35);
+    const alpha = a * (t.match ? 1 : 0.35), hot = hover?.t === t;
+    // la taille ne dépend que du nombre de souvenirs ; de très loin, un minimum reste visible et cliquable
+    const r = t.br = Math.max(t.r, 5 * lw);
+    ctx.globalAlpha = alpha;
     ctx.fillStyle = colors.surface;
     ctx.beginPath(); ctx.arc(t.x, t.y, r, 0, Math.PI * 2); ctx.fill();
-    ctx.globalAlpha *= hover?.t === t ? 0.32 : 0.16;
+    ctx.globalAlpha = alpha * (hot ? 0.32 : 0.16);
     ctx.fillStyle = t.color; ctx.fill();
-    ctx.globalAlpha = a * (t.match ? 1 : 0.35);
-    ctx.strokeStyle = t.color; ctx.lineWidth = (hover?.t === t ? 3.5 : 2.2) * lw; ctx.stroke();
-    ctx.fillStyle = colors.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(t.label, t.x, t.y - fs * 0.18);
-    ctx.font = `${fs * 0.6}px ${fonts.num}`;
-    ctx.fillStyle = colors.muted;
-    ctx.fillText(String(t.count), t.x, t.y + fs * 0.72);
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = t.color; ctx.lineWidth = (hot ? 3.5 : 2.2) * lw; ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const count = String(t.count);
+    t.lab = null;
+    if (tw / 2 + fs * 0.7 <= r) {
+      ctx.fillStyle = colors.ink;
+      ctx.fillText(t.label, t.x, t.y - fs * 0.18);
+      ctx.font = `${fs * 0.6}px ${fonts.num}`;
+      ctx.fillStyle = colors.muted;
+      ctx.fillText(count, t.x, t.y + fs * 0.72);
+      return;
+    }
+    // le nom ne tient pas dans le cercle : il passe dessous, le nombre reste dedans s'il y tient
+    const ns = fs * 0.75;
+    ctx.font = `${ns}px ${fonts.num}`;
+    const cw = ctx.measureText(count).width;
+    const inside = Math.hypot(cw, ns) / 2 + 2 * lw <= r;
+    const gap = inside ? 0 : fs * 0.35, w = tw + (inside ? 0 : gap + cw);
+    const x = t.x - w / 2, y = t.y + r + fs * 0.85;
+    if (inside) { ctx.fillStyle = colors.muted; ctx.fillText(count, t.x, t.y); }
+    ctx.textAlign = 'left'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = colors.bg; ctx.lineWidth = fs * 0.3;
+    const outlined = (str, tx, color) => { ctx.strokeText(str, tx, y); ctx.fillStyle = color; ctx.fillText(str, tx, y); };
+    if (!inside) outlined(count, x + tw + gap, colors.muted);
+    ctx.font = `600 ${fs}px ${fonts.ui}`;
+    outlined(t.label, x, colors.ink);
+    t.lab = { hw: w / 2, y, hh: fs * 0.6 };
   }
 
   function drawCenter(lw, k) {
@@ -377,6 +401,7 @@ export function createMap(root, { onOpen, onZoom }) {
     for (let i = tags.length - 1; i >= 0; i--) {
       const t = tags[i];
       if (Math.hypot(wx - t.x, wy - t.y) <= (t.br || t.r)) return { t };
+      if (t.lab && Math.abs(wx - t.x) <= t.lab.hw && Math.abs(wy - t.lab.y) <= t.lab.hh) return { t };
     }
     if (ramp(view.k, 0.34, 0.52) > 0.4) {
       for (let i = nodes.length - 1; i >= 0; i--) {

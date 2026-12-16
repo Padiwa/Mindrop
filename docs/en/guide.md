@@ -63,7 +63,7 @@ Notes are written in Markdown: `# title`, `**bold**`, `*italic*`, `~~strikethrou
 
 The **Mind map** button shows your memories around their tags.
 
-- Each #tag is a bubble connected to "Mindrop"; dotted lines connect tags that share memories.
+- Each #tag is a bubble connected to "Mindrop", larger the more memories it holds; dotted lines connect tags that share memories.
 - As you zoom (wheel, trackpad, + and − buttons), memories appear around their first tag, with a thread to each of their other tags.
 - `[[title]]` links between memories are drawn in orange.
 - Click a tag to zoom on it; drag a tag to move it (its position is remembered). **Rearrange** lays the map out again, **Show all** or the 0 key fits everything.
