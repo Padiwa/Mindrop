@@ -117,8 +117,8 @@ export function markdown(md, { link = u => u } = {}) {
 
 // ---------- Pages ----------
 const PAGES = {
-  en: { home: 'index.html', docs: [['guide', 'guide.md', 'Guide'], ['bridge', 'local-bridge.md', 'Local bridge']] },
-  fr: { home: 'fr/index.html', docs: [['guide', 'guide.md', 'Guide'], ['bridge', 'pont-local.md', 'Pont local']] },
+  en: { home: 'index.html', docs: [['guide', 'guide.md', 'Guide'], ['bridge', 'local-bridge.md', 'Local bridge'], ['sync', 'sync.md', 'Sync']] },
+  fr: { home: 'fr/index.html', docs: [['guide', 'guide.md', 'Guide'], ['bridge', 'pont-local.md', 'Pont local'], ['sync', 'synchronisation.md', 'Synchronisation']] },
 };
 const docPath = (lang, file) => `${lang}/${file.replace(/\.md$/, '.html')}`;
 const other = lang => (lang === 'fr' ? 'en' : 'fr');
@@ -127,7 +127,7 @@ const T = {
   en: {
     lang: 'en', switch: 'Français', switchLabel: 'Lire en français',
     title: 'Mindrop, better bookmarks for your browser',
-    desc: 'Mindrop is a better kind of bookmark: save links, pages and notes in one click, then see them as a mosaic and find them again by search or tag. Free and 100% local.',
+    desc: 'Mindrop is a better kind of bookmark: save links, pages and notes in one click, then see them as a mosaic and find them again by search or tag. Free, local, no account; optional encrypted sync between computers.',
     nav: 'Main', github: 'Source code on GitHub',
     h1: 'Your bookmarks, only better.',
     lead: 'Save links and notes, then find them again at a glance.',
@@ -152,9 +152,10 @@ const T = {
     agentH: 'An AI agent can search it.',
     agentLine: 'A read-only MCP server: tolerant search, page text, links and tags. A switch cuts access.',
     agentMore: 'Set up the local bridge',
-    homeH: 'Your notes never leave this browser.',
+    homeH: 'Your notes stay yours.',
     home: [
-      ['100% local', 'No account, no server: everything lives in your browser.'],
+      ['100% local', 'No account: everything lives in your browser, and nothing leaves it unless you turn on sync.'],
+      ['On all your computers', 'Sync through your own WebDAV server (Nextcloud, a NAS…), end-to-end encrypted. Off by default. <a class="link" href="{sync}">How it works</a>'],
       ['Backed up', 'A full copy on your disk after each change, thirty days kept.'],
       ['Search that forgives', 'Accents, plurals, variants and typos, across the page text too.'],
       ['Free software', 'AGPL-3.0: read it, change it, share it.'],
@@ -176,7 +177,7 @@ const T = {
   fr: {
     lang: 'fr', switch: 'English', switchLabel: 'Read in English',
     title: 'Mindrop, des favoris améliorés pour ton navigateur',
-    desc: 'Mindrop, ce sont des favoris en mieux : garde liens, pages et notes en un clic, vois-les en mosaïque et retrouve-les par la recherche ou les tags. Libre et 100 % local.',
+    desc: 'Mindrop, ce sont des favoris en mieux : garde liens, pages et notes en un clic, vois-les en mosaïque et retrouve-les par la recherche ou les tags. Libre, local, sans compte ; synchronisation chiffrée entre ordinateurs en option.',
     nav: 'Principale', github: 'Le code source sur GitHub',
     h1: 'Tes favoris, en mieux.',
     lead: 'Garde des liens et des notes, retrouve-les d’un coup d’œil.',
@@ -201,9 +202,10 @@ const T = {
     agentH: 'Un agent IA peut y chercher.',
     agentLine: 'Un serveur MCP en lecture seule : recherche tolérante, texte des pages, liens et tags. Un interrupteur coupe l’accès.',
     agentMore: 'Installer le pont local',
-    homeH: 'Tes notes ne quittent pas ton navigateur.',
+    homeH: 'Tes notes restent à toi.',
     home: [
-      ['100 % local', 'Ni compte ni serveur : tout vit dans ton navigateur.'],
+      ['100 % local', 'Pas de compte : tout vit dans ton navigateur, et rien n’en sort sauf si tu actives la synchronisation.'],
+      ['Sur tous tes ordinateurs', 'Synchronisation par ton propre serveur WebDAV (Nextcloud, un NAS…), chiffrée de bout en bout. Désactivée par défaut. <a class="link" href="{sync}">Comment ça marche</a>'],
       ['Sauvegardé', 'Une copie complète sur ton disque après chaque changement, trente jours gardés.'],
       ['Une recherche qui pardonne', 'Accents, pluriels, variantes et fautes de frappe, jusque dans le texte des pages.'],
       ['Logiciel libre', 'AGPL-3.0 : lis-le, modifie-le, partage-le.'],
@@ -290,6 +292,7 @@ function landing(lang) {
   const t = T[lang], page = PAGES[lang].home, counterpart = PAGES[other(lang)].home;
   const guide = rel(page, docPath(lang, PAGES[lang].docs[0][1]));
   const bridge = rel(page, docPath(lang, PAGES[lang].docs[1][1]));
+  const sync = rel(page, docPath(lang, PAGES[lang].docs[2][1]));
   const installHref = ZIP || `${guide}#${lang === 'fr' ? 'installation' : 'install'}`;
   return `${head(page, t, t.title, t.desc, counterpart)}
 <body class="home">
@@ -357,7 +360,7 @@ ${nav(page, t, counterpart)}
   <section class="home-rows" aria-labelledby="home-h">
     <div class="container rows-grid">
       <h2 id="home-h">${t.homeH}</h2>
-      <dl class="rows">${t.home.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      <dl class="rows">${t.home.map(([k, v]) => `<div><dt>${k}</dt><dd>${v.replace('{sync}', sync)}</dd></div>`).join('')}</dl>
     </div>
   </section>
 
